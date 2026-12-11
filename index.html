@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Everything Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav id="sidebar">
+    <div class="logo">
+      <span class="logo-icon">&#9670;</span>
+      <span class="logo-text">Everything Hub</span>
+    </div>
+    <ul class="nav-links">
+      <li class="active" data-tab="home"><span class="icon">&#8962;</span> Home</li>
+      <li data-tab="movies"><span class="icon">&#127916;</span> Movies & Shows</li>
+      <li data-tab="live-tv"><span class="icon">&#128250;</span> Live TV</li>
+      <li data-tab="sports"><span class="icon">&#9917;</span> Sports</li>
+      <li data-tab="search"><span class="icon">&#128269;</span> Search</li>
+    </ul>
+    <div class="nav-footer">
+      <a href="#" id="settings-btn" title="Settings">&#9881; Settings</a>
+    </div>
+  </nav>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main id="content">
+
+    <!-- HOME -->
+    <section id="tab-home" class="tab active">
+      <h1>Welcome to Everything Hub</h1>
+      <p class="subtitle">Your unified streaming dashboard</p>
+      <div class="card-grid">
+        <div class="card" data-goto="movies">
+          <span class="card-icon">&#127916;</span>
+          <h3>Movies & Shows</h3>
+          <p>Browse via Stremio + Torrentio/Real-Debrid</p>
+        </div>
+        <div class="card" data-goto="live-tv">
+          <span class="card-icon">&#128250;</span>
+          <h3>Live TV</h3>
+          <p>IPTV channels from iptv-org playlists</p>
+        </div>
+        <div class="card" data-goto="sports">
+          <span class="card-icon">&#9917;</span>
+          <h3>Sports</h3>
+          <p>Free sports streams & live events</p>
+        </div>
+        <div class="card" data-goto="search">
+          <span class="card-icon">&#128269;</span>
+          <h3>Search</h3>
+          <p>Find anything across all sources</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOVIES & SHOWS -->
+    <section id="tab-movies" class="tab">
+      <h1>Movies & Shows</h1>
+      <p class="subtitle">Powered by Stremio + Torrentio/Real-Debrid</p>
+      <div class="toolbar">
+        <div class="pills" id="type-pills">
+          <button class="pill active" data-type="movie">Movies</button>
+          <button class="pill" data-type="series">Shows</button>
+        </div>
+        <input type="text" id="movies-search" placeholder="Search movies or shows...">
+        <select id="genre-filter">
+          <option value="">All Genres</option>
+          <option value="action">Action</option>
+          <option value="comedy">Comedy</option>
+          <option value="drama">Drama</option>
+          <option value="horror">Horror</option>
+          <option value="scifi">Sci-Fi</option>
+          <option value="thriller">Thriller</option>
+        </select>
+      </div>
+      <div id="movie-results" class="card-grid"></div>
+    </section>
+
+    <!-- LIVE TV -->
+    <section id="tab-live-tv" class="tab">
+      <h1>Live TV</h1>
+      <p class="subtitle">IPTV channels via iptv-org</p>
+      <div class="toolbar">
+        <select id="playlist-select">
+          <option value="countries/us.m3u">United States</option>
+          <option value="countries/gb.m3u">United Kingdom</option>
+          <option value="countries/ca.m3u">Canada</option>
+          <option value="index.country.m3u">All (grouped by country)</option>
+          <option value="index.category.m3u">All (grouped by category)</option>
+          <option value="categories/news.m3u">News</option>
+          <option value="categories/movies.m3u">Movies</option>
+          <option value="categories/entertainment.m3u">Entertainment</option>
+        </select>
+        <select id="group-filter">
+          <option value="">All Groups</option>
+        </select>
+        <input type="text" id="channel-filter" placeholder="Filter channels...">
+      </div>
+      <div id="channel-list" class="channel-grid"></div>
+    </section>
+
+    <!-- SPORTS -->
+    <section id="tab-sports" class="tab">
+      <h1>Sports</h1>
+      <p class="subtitle">Free live sports streams</p>
+      <div class="toolbar">
+        <input type="text" id="sports-filter" placeholder="Filter events/channels...">
+      </div>
+      <div id="sports-list" class="channel-grid"></div>
+    </section>
+
+    <!-- SEARCH -->
+    <section id="tab-search" class="tab">
+      <h1>Search</h1>
+      <p class="subtitle">Find movies, shows & channels</p>
+      <div class="toolbar">
+        <input type="text" id="global-search" placeholder="Type to search everything...">
+      </div>
+      <div id="search-results"></div>
+    </section>
+
+  </main>
+
+  <!-- ── SETTINGS MODAL ── -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close">&times;</button>
+      <h2>Settings</h2>
+      <label>Real-Debrid API Key</label>
+      <input type="password" id="rd-api-key" placeholder="Paste your Real-Debrid token...">
+      <label>Torrentio Config Hash</label>
+      <input type="text" id="torrentio-hash" placeholder="e.g. hash123abc (from torrentio.strem.fun/configure)">
+      <label>IPTV Base URL</label>
+      <input type="text" id="iptv-base" value="https://iptv-org.github.io/iptv/">
+      <button id="save-settings">Save Settings</button>
+    </div>
+  </div>
+
+  <!-- ── DETAIL MODAL (movie / show) ── -->
+  <div id="detail-modal" class="modal hidden">
+    <div class="modal-content detail-content">
+      <button class="modal-close" aria-label="Close">&times;</button>
+      <div id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- ── PLAYER MODAL ── -->
+  <div id="player-modal" class="modal player-modal hidden">
+    <video id="video-player" controls autoplay playsinline></video>
+    <div class="player-bar">
+      <span id="player-title"></span>
+      <span id="player-status"></span>
+      <button id="player-close">&#10005; Close</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/stremio.js"></script>
+  <script src="js/iptv.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
