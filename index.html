@@ -108,6 +108,23 @@
     <section id="tab-sports" class="tab">
       <h1>Sports</h1>
       <p class="subtitle">Free live sports streams</p>
+
+      <!-- NBA scoreboard (js/nba.js) -->
+      <div class="nba-section">
+        <div class="nba-header">
+          <h2>&#127936; NBA <span id="nba-live-count" class="badge accent hidden"></span></h2>
+          <div class="pills" id="nba-days">
+            <button class="pill" data-offset="-1">Yesterday</button>
+            <button class="pill active" data-offset="0">Today</button>
+            <button class="pill" data-offset="1">Tomorrow</button>
+          </div>
+          <button id="nba-refresh" type="button">&#8635; Refresh</button>
+          <span id="nba-updated" class="nba-muted"></span>
+        </div>
+        <div id="nba-games" class="nba-grid"></div>
+      </div>
+
+      <h2 class="sports-channels-title">Sports channels</h2>
       <div class="toolbar">
         <input type="text" id="sports-filter" placeholder="Filter events/channels...">
       </div>
@@ -149,6 +166,14 @@
     </div>
   </div>
 
+  <!-- ── NBA GAME MODAL ── -->
+  <div id="nba-modal" class="modal hidden">
+    <div class="modal-content nba-modal-content">
+      <button class="modal-close" aria-label="Close">&times;</button>
+      <div id="nba-modal-body"></div>
+    </div>
+  </div>
+
   <!-- ── PLAYER MODAL ── -->
   <div id="player-modal" class="modal player-modal hidden">
     <video id="video-player" controls autoplay playsinline></video>
@@ -164,6 +189,7 @@
   <script src="js/app.js"></script>
   <script src="js/stremio.js"></script>
   <script src="js/iptv.js"></script>
+  <script src="js/nba.js"></script>
   <script src="js/search.js"></script>
 </body>
 </html>
